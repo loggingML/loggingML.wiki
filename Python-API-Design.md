@@ -22,10 +22,10 @@ logging.set_remote(url='', api_key='')
 #  如果没有 api_key, 则上传的实验没有归属者，通过前端浏览器cache来展示最近浏览的实验
 ```
 
-日志相关操作
+## 日志相关操作
 
 ```python
-logging._log 
+logging._log(*args, **kwargs)
 # https://github.com/python/cpython/blob/2.7/Lib/logging/__init__.py#L1274
 # 这个方法是 logging.{info,debug,log,warn,critical,error} 的底层方法
 # 给这个方法添加功能：
@@ -33,4 +33,13 @@ logging._log
 #  - 上传到server （过程需要异步，保证网络速度不会影响main thread运行，更不会因为网络异常而爆掉程序）
 ```
 
+
+## 实验创建操作
+
+```python
+logging.get_new_experiment(async=True)
+# create a mongodb instance for a experiment，用户不需要显示调用
+# 如果 async=True, generate an id in client-side and return asynchronously
+# 否则，backend server 创建 object, 把 object-id 返回
+```
 
