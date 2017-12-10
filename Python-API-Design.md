@@ -43,6 +43,14 @@ logging.metric(epoch=0, batch=0, **kwargs)
 # 调用上述 _log, 显示对训练进程中 loss/accuracy 做日志 （在用户熟练使用库后可能会调用，上传到server的日志会自动在后端被parse，把可能的训练metric尽量解析出来。）
 ```
 
+```python
+logging.upload(arg)
+# arg 可以是
+# - file object
+# - file path
+# - module (module.__path__ get file path)
+```
+
 
 ## 实验创建操作
 
