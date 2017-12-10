@@ -33,6 +33,16 @@ logging._log(*args, **kwargs)
 #  - 上传到server （过程需要异步，保证网络速度不会影响main thread运行，更不会因为网络异常而爆掉程序）
 ```
 
+```python
+logging.hyper_params(**kwargs)
+# 调用上述 _log, 显示对超参做日志 （在用户熟练使用库后可能会调用，本身 {info,debug,error} 等方法内部会把字典当做 超参）
+```
+
+```python
+logging.metric(epoch=0, batch=0, **kwargs)
+# 调用上述 _log, 显示对训练进程中 loss/accuracy 做日志 （在用户熟练使用库后可能会调用，上传到server的日志会自动在后端被parse，把可能的训练metric尽量解析出来。）
+```
+
 
 ## 实验创建操作
 
